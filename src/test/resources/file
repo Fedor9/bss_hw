@@ -1,0 +1,11 @@
+#!/bin/bash
+
+CONTAINER_NAME="my_running_container"
+SCRIPT_PATH="/scripts/container_script.sh" # Path to the script *inside* the container
+
+# Ensure the container is running
+# docker run -d --name $CONTAINER_NAME alpine:latest sleep infinity
+
+# Execute a command or script inside the running container
+results=$(docker exec $CONTAINER_NAME $SCRIPT_PATH "arg1" "arg2")
+echo "Output from the container script: $results"
